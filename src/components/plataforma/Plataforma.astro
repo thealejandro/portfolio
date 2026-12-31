@@ -1,0 +1,105 @@
+---
+// Página índice de una plataforma: los proyectos propios que funcionan en ella.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import BaseHead from '../BaseHead.astro';
+import Footer from '../Footer.astro';
+import Header from '../Header.astro';
+import Icono from '../Icono.astro';
+import { SITE_TITLE } from '../../consts';
+
+export interface Proyecto {
+	nombre: string;
+	etiqueta: string;
+	url: string;
+	desc: string;
+	/** Imagen importada, o la ruta de una imagen de /public. */
+	imagen: ImageMetadata | string;
+	alt: string;
+	/** Enlaces secundarios, bajo la tarjeta. */
+	extras?: { texto: string; url: string }[];
+}
+
+interface Props {
+	sistema: string;
+	lead: string;
+	description: string;
+	proyectos: Proyecto[];
+	otros: { texto: string; url: string }[];
+}
+
+const { sistema, lead, description, proyectos, otros } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<BaseHead title={`Para ${sistema} · ${SITE_TITLE}`} description={description} />
+	</head>
+	<body>
+		<Header />
+		<main class="wrap pb-8">
+			<section class="pt-[clamp(2.5rem,6vw,4.5rem)]">
+				<p class="eyebrow" data-enter style="--i:0">Open source · {sistema}</p>
+				<h1 class="display mb-4" data-enter style="--i:1">Para {sistema}</h1>
+				<p class="lead" data-enter style="--i:2">{lead}</p>
+			</section>
+
+			<section class="section" aria-label={`Proyectos para ${sistema}`}>
+				<ul class="m-0 grid list-none gap-5 p-0 md:grid-cols-2" role="list">
+					{
+						proyectos.map((p) => (
+							<li class="grid content-start gap-3">
+								<a
+									href={p.url}
+									class="group grid w-full content-start gap-3 rounded-azulejo border border-line bg-surface p-3 pb-5 text-inherit no-underline transition-colors hover:border-line-strong hover:text-inherit"
+								>
+									{typeof p.imagen === 'string' ? (
+										<img
+											src={p.imagen}
+											alt={p.alt}
+											width="1920"
+											height="1080"
+											loading="lazy"
+											decoding="async"
+											class="aspect-video h-auto w-full rounded-pieza bg-esmalte-2 object-cover"
+										/>
+									) : (
+										<Image
+											src={p.imagen}
+											alt={p.alt}
+											widths={[400, 640, 800, 1160]}
+											sizes="(max-width: 767px) calc(100vw - 32px), 580px"
+											class="aspect-video h-auto w-full rounded-pieza bg-esmalte-2 object-cover"
+										/>
+									)}
+									<div class="grid gap-1.5 px-2">
+										<span class="etiqueta">{p.etiqueta}</span>
+										<h2 class="titulo m-0 flex items-center gap-2 text-[1.2rem] text-ink">
+											{p.nombre}
+											<Icono nombre="flecha" class="size-4.5 text-accent transition-transform duration-300 ease-rodillo group-hover:translate-x-1" />
+										</h2>
+										<p class="m-0 text-[0.95rem] leading-normal text-body">{p.desc}</p>
+									</div>
+								</a>
+								{p.extras && (
+									<p class="m-0 flex flex-wrap gap-x-4 gap-y-1 px-5 text-sm">
+										{p.extras.map((e) => <a href={e.url}>{e.texto}</a>)}
+									</p>
+								)}
+							</li>
+						))
+					}
+				</ul>
+			</section>
+
+			<section class="section" aria-label="Otros sistemas">
+				<p class="m-0 flex flex-wrap gap-x-5 gap-y-2 text-muted">
+					<span>¿Usas otro sistema?</span>
+					{otros.map((o) => <a href={o.url}>{o.texto} →</a>)}
+				</p>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>

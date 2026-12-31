@@ -1,0 +1,25 @@
+---
+import Plataforma from '../components/plataforma/Plataforma.astro';
+
+const proyectos = [
+	{
+		nombre: 'Screensaver FX',
+		etiqueta: 'Salvapantallas · macOS',
+		url: '/screensaver-fx',
+		desc: 'Salvapantallas nativo (.saver) con 41 efectos estilo terminal y tu propio rótulo. Se instala arrastrando el .dmg o abriendo el .pkg, y tiene demo en vivo en el navegador.',
+		imagen: '/omarchy/screensaver/poster-es.webp',
+		alt: 'Fotograma del salvapantallas con el nombre en neón',
+	},
+];
+---
+
+<Plataforma
+	sistema="macOS"
+	lead="Herramientas de código abierto para el escritorio de macOS."
+	description="Proyectos de código abierto de thealejandro para macOS: Screensaver FX, un salvapantallas nativo con 41 efectos."
+	proyectos={proyectos}
+	otros={[
+		{ texto: 'Omarchy', url: '/omarchy' },
+		{ texto: 'Windows', url: '/windows' },
+	]}
+/>

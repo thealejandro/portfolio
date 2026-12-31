@@ -1,19 +1,23 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 
-type Props = HTMLAttributes<'a'>;
+type Props = HTMLAttributes<'a'> & {
+	/** Otras rutas de primer nivel que también marcan este enlace como activo. */
+	tambien?: string[];
+};
 
-const { href, class: className, ...props } = Astro.props;
+const { href, class: className, tambien = [], ...props } = Astro.props;
 const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '');
 const subpath = pathname.match(/[^\/]+/g);
-const isActive = href === pathname || href === '/' + (subpath?.[0] || '');
+const primero = '/' + (subpath?.[0] || '');
+const isActive = href === pathname || href === primero || tambien.includes(primero);
 ---
 
 <a
 	href={href}
 	class:list={[
-		'relative inline-flex min-h-14 items-center px-2 text-[0.92rem] text-ink no-underline sm:px-3 sm:text-[0.95rem]',
-		'after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:bg-accent after:transition-transform after:duration-200 after:ease-rodillo sm:after:inset-x-3',
+		'relative inline-flex min-h-14 items-center px-1.5 text-[0.9rem] min-[400px]:px-2 text-ink no-underline sm:px-3 sm:text-[0.95rem]',
+		'after:absolute after:inset-x-1.5 after:bottom-0 min-[400px]:after:inset-x-2 after:h-0.5 after:bg-accent after:transition-transform after:duration-200 after:ease-rodillo sm:after:inset-x-3',
 		isActive ? 'font-semibold after:scale-x-100' : 'text-muted after:scale-x-0 hover:text-ink',
 		className,
 	]}

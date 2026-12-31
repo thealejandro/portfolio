@@ -1,0 +1,35 @@
+---
+import islaWindows from '../assets/island/island-windows.png';
+import Plataforma from '../components/plataforma/Plataforma.astro';
+
+const proyectos = [
+	{
+		nombre: 'Island para Windows',
+		etiqueta: 'App nativa · Windows 10 y 11',
+		url: '/island',
+		desc: 'Una isla dinámica en el borde superior de la pantalla: música con letra, temporizador de enfoque y avisos de volumen, notificaciones, Bluetooth y batería. Un exe de cerca de 1 MB.',
+		imagen: islaWindows,
+		alt: 'Ilustración de la isla en Windows: música, aviso de volumen y una notificación',
+		extras: [{ texto: 'Manual de uso', url: '/island/manual' }],
+	},
+	{
+		nombre: 'Screensaver FX',
+		etiqueta: 'Salvapantallas · Windows 10 y 11',
+		url: '/screensaver-fx',
+		desc: 'Salvapantallas nativo (.scr) con 41 efectos estilo terminal, tu propio rótulo y el color de acento de Windows. Con instalador y demo en vivo en el navegador.',
+		imagen: '/omarchy/screensaver/poster-es.webp',
+		alt: 'Fotograma del salvapantallas con el nombre en neón',
+	},
+];
+---
+
+<Plataforma
+	sistema="Windows"
+	lead="Herramientas de código abierto para el escritorio de Windows, nativas y ligeras."
+	description="Proyectos de código abierto de thealejandro para Windows: Island, una isla dinámica nativa, y Screensaver FX, un salvapantallas con 41 efectos."
+	proyectos={proyectos}
+	otros={[
+		{ texto: 'Omarchy', url: '/omarchy' },
+		{ texto: 'macOS', url: '/macos' },
+	]}
+/>
