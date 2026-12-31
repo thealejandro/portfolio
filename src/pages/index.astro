@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import retrato from '../assets/marca/avatar-800.png';
 import temasCaptura from '../assets/omarchy/aero/desktop.png';
+import islaWindows from '../assets/island/island-windows.png';
 import islaCaptura from '../assets/omarchy/omarchy-island.png';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
@@ -13,23 +14,31 @@ import { CREDITO_RETRATO, DIRECTO, LEMA, PERSONA, REDES, SITE_DESCRIPTION, SITE_
 const destacados = [
 	{
 		nombre: 'Temas para Omarchy',
-		etiqueta: 'Open source · Linux',
+		etiqueta: 'Omarchy · Temas',
 		url: '/omarchy',
 		desc: 'Once temas minimalistas inspirados en macOS y Windows, en claro y oscuro, con esquinas redondeadas y un prompt de fish a juego.',
 		imagen: temasCaptura,
 		alt: 'Escritorio de Omarchy con el tema Aero',
 	},
 	{
-		nombre: 'omarchy-island',
-		etiqueta: 'Open source · Quickshell',
+		nombre: 'Island para Omarchy',
+		etiqueta: 'Omarchy · Plugin',
 		url: '/omarchy/island',
-		desc: 'Isla dinámica para la barra: música con controles, calendario, temporizador de enfoque, clima, notificaciones y avisos de volumen, brillo y batería.',
+		desc: 'Isla dinámica para la barra: música con controles, calendario, temporizador de enfoque, clima, notificaciones y avisos de volumen, brillo y batería. También hay versión para Windows.',
 		imagen: islaCaptura,
 		alt: 'La isla dinámica desplegada con el reproductor de música',
 	},
 	{
+		nombre: 'Island para Windows',
+		etiqueta: 'Windows · App nativa',
+		url: '/island',
+		desc: 'La misma isla como app para Windows 10 y 11: música con letra, temporizador de enfoque y avisos de volumen, notificaciones, Bluetooth y batería. Un exe de cerca de 1 MB.',
+		imagen: islaWindows,
+		alt: 'Ilustración de la isla en Windows: música, aviso de volumen y una notificación',
+	},
+	{
 		nombre: 'Screensaver FX',
-		etiqueta: 'Open source · Rust',
+		etiqueta: 'Windows, macOS y Linux · Rust',
 		url: '/screensaver-fx',
 		desc: 'Salvapantallas nativo para Windows, macOS y Linux (Omarchy) con 41 efectos estilo terminal y demo en vivo en el navegador.',
 		imagen: null,
@@ -73,7 +82,7 @@ const externo = { target: '_blank', rel: 'noopener noreferrer' };
 					<p class="m-0 max-w-[58ch] text-lead text-body" data-enter style="--i:2">
 						Soy Alejandro, <span class="whitespace-nowrap">{PERSONA.alias}</span>. Hago software para hospitales y negocios con{' '}
 						<a href={PERSONA.empresa.url} class="font-semibold text-ink underline underline-offset-3 hover:text-accent">{PERSONA.empresa.nombre}</a>,
-						publico herramientas para el escritorio Linux y lo cuento en directo.
+						publico herramientas para el escritorio, en Linux y Windows, y lo cuento en directo.
 					</p>
 					<ul class="m-0 flex list-none flex-wrap gap-2 p-0" role="list" aria-label="De qué va el directo" data-enter style="--i:3">
 						{TEMAS_DIRECTO.map((t) => <li class="chip">{t}</li>)}
@@ -133,8 +142,8 @@ const externo = { target: '_blank', rel: 'noopener noreferrer' };
 			<!-- Proyectos abiertos -->
 			<section id="proyectos" class="section" aria-labelledby="proyectos-t">
 				<p class="etiqueta m-0 mb-2" data-reveal>Proyectos</p>
-				<h2 id="proyectos-t" class="titulo m-0 mb-6 text-title text-ink" data-reveal>Para el escritorio Linux</h2>
-				<ul class="m-0 grid list-none gap-5 p-0 md:grid-cols-3" role="list">
+				<h2 id="proyectos-t" class="titulo m-0 mb-6 text-title text-ink" data-reveal>Código abierto para tu escritorio</h2>
+				<ul class="m-0 grid list-none gap-5 p-0 md:grid-cols-2" role="list">
 					{
 						destacados.map((p, i) => (
 							<li class="flex" data-reveal style={`--i:${i}`}>
@@ -146,8 +155,8 @@ const externo = { target: '_blank', rel: 'noopener noreferrer' };
 										<Image
 											src={p.imagen}
 											alt={p.alt}
-											widths={[400, 640, 800]}
-											sizes="(max-width: 767px) calc(100vw - 32px), 380px"
+											widths={[400, 640, 800, 1160]}
+											sizes="(max-width: 767px) calc(100vw - 32px), 580px"
 											class="aspect-video h-auto w-full rounded-pieza bg-esmalte-2 object-cover"
 										/>
 									) : (
