@@ -2,6 +2,7 @@
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import ilustracion from '../assets/island/island-windows.png';
 import { SITE_TITLE } from '../consts';
 
 const REPO = 'https://github.com/thealejandro/island';
@@ -46,7 +47,7 @@ const pasos = [
 <!doctype html>
 <html lang="es">
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead title={title} description={description} image={ilustracion} />
 	</head>
 	<body>
 		<Header />
