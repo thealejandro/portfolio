@@ -1,0 +1,290 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+
+const REPO = 'https://github.com/thealejandro/island';
+// Las versiones de Windows llevan la etiqueta windows-vX.Y.Z y nunca son la «Latest» del repo
+// (esa es la del plugin de Omarchy), así que se enlaza la lista filtrada.
+const VERSIONES = `${REPO}/releases?q=windows-v&expanded=true`;
+// Versión conocida al publicar la página; el script de abajo la cambia por la más reciente.
+const VERSION = '0.1.19';
+const DESCARGA = `${REPO}/releases/download/windows-v${VERSION}/Island-${VERSION}-x64.exe`;
+const DOCS = `${REPO}/blob/main/desktop/README.md`;
+
+const title = `Island para Windows, una isla dinámica · ${SITE_TITLE}`;
+const description =
+	'Una isla dinámica nativa para Windows 10 y 11: la canción con su carátula, letra sincronizada, temporizador de enfoque y avisos de volumen, notificaciones, Bluetooth y batería. Gratis y de código abierto.';
+
+const datos = [
+	{ cifra: '~1 MB', texto: 'un solo exe' },
+	{ cifra: '10 y 11', texto: 'Windows x64' },
+	{ cifra: '3', texto: 'idiomas' },
+	{ cifra: 'MIT', texto: 'código abierto' },
+];
+
+const funciones = [
+	{ titulo: 'Lo que suena', texto: 'La carátula, la canción y unas barras que se mueven con la música de cualquier app. Abierta, tiene el progreso y los controles, con el color de la carátula.' },
+	{ titulo: 'Letra sincronizada', texto: 'Opcional y apagada de fábrica: la línea que se canta en la isla cerrada y una columna de letra junto al reproductor. Viene de lrclib.net.' },
+	{ titulo: 'Volumen y brillo', texto: 'Las teclas de volumen muestran el nivel en la isla en lugar del aviso de Windows. En portátiles, también el brillo de la pantalla.' },
+	{ titulo: 'Notificaciones', texto: 'Cada aviso sale de la isla con el logo de la app, el título y el texto. Si quieres, sin los banners de Windows: «Notificaciones solo en la isla».' },
+	{ titulo: 'Enfoque', texto: 'Un temporizador Pomodoro con rondas, descansos cortos y largos. Con música sonando, el tiempo va en una burbuja al lado.' },
+	{ titulo: 'Bluetooth, batería y privacidad', texto: 'Avisa cuando se conectan tus audífonos, cuando enchufas el cargador o baja la batería, y cuando una app usa el micrófono o la cámara.' },
+	{ titulo: 'Agenda', texto: 'Recordatorios minutos antes de cada evento, desde un archivo propio o desde el enlace iCal privado de tu calendario.' },
+	{ titulo: 'Varias pantallas', texto: 'Una isla en la pantalla que elijas o en todas, cada una con su propia posición, forma y tamaño.' },
+	{ titulo: 'No estorba', texto: 'Se aparta cuando una ventana queda debajo, para que puedas usar sus pestañas, y se esconde con apps en pantalla completa.' },
+];
+
+const pasos = [
+	{ n: '1', titulo: 'Descarga el exe', texto: 'Un solo archivo de cerca de 1 MB, compilado por GitHub a partir del código público.' },
+	{ n: '2', titulo: 'Ábrelo', texto: 'La isla ofrece «Instalar Island» en un menú propio. Se instala para tu usuario, sin permisos de administrador. También puedes usarla sin instalar.' },
+	{ n: '3', titulo: 'Ajústala', texto: 'El icono de la bandeja abre el menú: posición, aspecto, letra, idioma, iniciar con Windows y buscar actualizaciones.' },
+];
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<BaseHead title={title} description={description} />
+	</head>
+	<body>
+		<Header />
+		<main class="wrap pb-8">
+			<section class="pt-[clamp(2.5rem,6vw,4.5rem)]">
+				<p class="eyebrow" data-enter style="--i:0">Open source · Windows 10 y 11</p>
+				<h1 class="display mb-4" data-enter style="--i:1">Island para Windows</h1>
+				<p class="lead mb-6" data-enter style="--i:2">
+					Una isla dinámica nativa en el borde superior de tu pantalla: la canción que suena, la letra, un temporizador de
+					enfoque y los avisos de volumen, notificaciones, Bluetooth y batería, sin ventanas flotando por ahí.
+				</p>
+				<div class="flex flex-wrap gap-3" data-enter style="--i:3">
+					<a class="btn btn-primary" href={DESCARGA} data-descarga>
+						<span data-descarga-texto>Descargar Island {VERSION}</span>
+					</a>
+					<a class="btn btn-ghost" href={REPO} target="_blank" rel="noopener noreferrer">Ver en GitHub <span aria-hidden="true">↗</span></a>
+				</div>
+				<p class="mt-4 text-sm text-muted" data-enter style="--i:4">
+					Windows 10 y 11 de 64 bits · sin administrador · español, inglés y portugués ·{' '}
+					<a href={VERSIONES} target="_blank" rel="noopener noreferrer">todas las versiones ↗</a>
+				</p>
+			</section>
+
+			<!-- Ilustración hecha con CSS, no una captura: se oculta a los lectores de pantalla. -->
+			<section class="section" aria-label="Así se ve">
+				<div class="isla-escena card" aria-hidden="true">
+					<div class="isla isla-cerrada">
+						<span class="isla-caratula"></span>
+						<span class="isla-texto">Canción · Artista</span>
+						<span class="isla-barras"><i></i><i></i><i></i><i></i></span>
+					</div>
+					<div class="isla isla-aviso">
+						<span class="isla-icono"></span>
+						<span class="isla-texto">Volumen</span>
+						<span class="isla-nivel"><b></b></span>
+						<span class="isla-texto isla-num">62 %</span>
+					</div>
+				</div>
+				<p class="mt-3 text-sm text-muted">Ilustración: la isla cerrada con música y el aviso de volumen.</p>
+			</section>
+
+			<section class="section" aria-label="En cifras">
+				<ul class="grid grid-cols-2 gap-3 sm:grid-cols-4" role="list">
+					{
+						datos.map((d) => (
+							<li class="card p-5">
+								<span class="cifra block text-3xl text-ink">{d.cifra}</span>
+								<span class="etiqueta">{d.texto}</span>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+
+			<section class="section" aria-labelledby="funciones-title">
+				<p class="eyebrow">Qué hace</p>
+				<h2 id="funciones-title" class="title">Todo lo que pasa, en un solo lugar</h2>
+				<ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" role="list">
+					{
+						funciones.map((f) => (
+							<li class="card p-5">
+								<h3 class="titulo mb-1.5 text-ink">{f.titulo}</h3>
+								<p class="m-0 text-muted">{f.texto}</p>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+
+			<section id="instalar" class="section" aria-labelledby="inst-title">
+				<p class="eyebrow">Instalar</p>
+				<h2 id="inst-title" class="title">Tres pasos, sin administrador</h2>
+				<ol class="mt-6 grid list-none gap-3 p-0 lg:grid-cols-3" role="list">
+					{
+						pasos.map((p) => (
+							<li class="card p-5">
+								<span class="cifra block text-3xl text-accent" aria-hidden="true">{p.n}</span>
+								<h3 class="titulo mb-1.5 text-ink">{p.titulo}</h3>
+								<p class="m-0 text-muted">{p.texto}</p>
+							</li>
+						))
+					}
+				</ol>
+				<div class="mt-6 flex flex-wrap gap-3">
+					<a class="btn btn-primary" href={DESCARGA} data-descarga>
+						<span data-descarga-texto>Descargar Island {VERSION}</span>
+					</a>
+					<a class="btn btn-ghost" href={DOCS} target="_blank" rel="noopener noreferrer">Guía y ajustes (en inglés) <span aria-hidden="true">↗</span></a>
+				</div>
+				<p class="mt-5 text-sm text-muted">
+					El exe aún no está firmado: SmartScreen puede avisar la primera vez («Más información» → «Ejecutar de todas
+					formas»). Cada versión trae su <code class="inline-code">SHA256SUMS.txt</code> para comprobar la descarga. Se
+					quita desde Configuración → Aplicaciones.
+				</p>
+				<p class="mt-3 text-sm text-muted">
+					¿Usas Omarchy? La isla nació ahí: <a href="/omarchy/island">omarchy-island →</a>
+				</p>
+			</section>
+		</main>
+		<Footer />
+
+		<style>
+			.isla-escena {
+				display: grid;
+				justify-items: center;
+				gap: 1.25rem;
+				padding: 2rem 1rem 2.5rem;
+				overflow: hidden;
+				background: linear-gradient(160deg, #1b2440, #3a2a55 55%, #6a3a4a);
+			}
+			.isla {
+				display: flex;
+				align-items: center;
+				gap: 0.6rem;
+				max-width: 100%;
+				border-radius: 999px;
+				background: #000;
+				color: #fff;
+				font-size: 0.85rem;
+				line-height: 1;
+				box-shadow: 0 6px 24px rgb(0 0 0 / 0.35);
+			}
+			.isla-cerrada {
+				height: 2rem;
+				padding: 0 0.75rem 0 0.4rem;
+			}
+			.isla-aviso {
+				height: 2.5rem;
+				padding: 0 1rem;
+			}
+			.isla-texto {
+				overflow: hidden;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+			}
+			.isla-num {
+				color: rgb(255 255 255 / 0.7);
+				font-variant-numeric: tabular-nums;
+			}
+			.isla-caratula {
+				flex: none;
+				width: 1.35rem;
+				height: 1.35rem;
+				border-radius: 0.35rem;
+				background: linear-gradient(135deg, #f59e0b, #ec4899);
+			}
+			.isla-icono {
+				flex: none;
+				width: 0.9rem;
+				height: 0.9rem;
+				border-radius: 50%;
+				background: #7dd3fc;
+			}
+			.isla-nivel {
+				flex: none;
+				width: clamp(4rem, 22vw, 9rem);
+				height: 0.3rem;
+				border-radius: 999px;
+				background: rgb(255 255 255 / 0.2);
+			}
+			.isla-nivel b {
+				display: block;
+				width: 62%;
+				height: 100%;
+				border-radius: inherit;
+				background: #7dd3fc;
+			}
+			.isla-barras {
+				display: flex;
+				flex: none;
+				align-items: center;
+				gap: 2px;
+				height: 0.9rem;
+			}
+			.isla-barras i {
+				width: 2px;
+				height: 40%;
+				border-radius: 1px;
+				background: #f59e0b;
+			}
+			.isla-barras i:nth-child(2) {
+				height: 90%;
+			}
+			.isla-barras i:nth-child(3) {
+				height: 60%;
+			}
+			.isla-barras i:nth-child(4) {
+				height: 30%;
+			}
+			@media (prefers-reduced-motion: no-preference) {
+				.isla-barras i {
+					animation: isla-barra 1.1s ease-in-out infinite alternate;
+					transform-origin: center;
+				}
+				.isla-barras i:nth-child(2) {
+					animation-delay: -0.4s;
+				}
+				.isla-barras i:nth-child(3) {
+					animation-delay: -0.75s;
+				}
+				.isla-barras i:nth-child(4) {
+					animation-delay: -0.2s;
+				}
+			}
+			@keyframes isla-barra {
+				from {
+					transform: scaleY(0.45);
+				}
+				to {
+					transform: scaleY(1.2);
+				}
+			}
+		</style>
+		<script>
+			// Busca la versión de Windows más reciente en GitHub y apunta los botones a su exe.
+			// Si falla (sin red, límite de la API), se quedan con la versión con la que se publicó la página.
+			(async () => {
+				try {
+					const r = await fetch('https://api.github.com/repos/thealejandro/island/releases?per_page=30', {
+						headers: { Accept: 'application/vnd.github+json' },
+					});
+					if (!r.ok) return;
+					const versiones: { tag_name: string; draft: boolean; prerelease: boolean; assets: { name: string; browser_download_url: string }[] }[] =
+						await r.json();
+					const v = versiones.find((x) => x.tag_name.startsWith('windows-v') && !x.draft && !x.prerelease);
+					const exe = v?.assets.find((a) => /^Island-[\d.]+-x64\.exe$/.test(a.name));
+					if (!v || !exe) return;
+					if (!exe.browser_download_url.startsWith('https://github.com/thealejandro/island/releases/download/')) return;
+					const numero = v.tag_name.slice('windows-v'.length);
+					document.querySelectorAll<HTMLAnchorElement>('[data-descarga]').forEach((a) => {
+						a.href = exe.browser_download_url;
+						const t = a.querySelector('[data-descarga-texto]');
+						if (t) t.textContent = `Descargar Island ${numero}`;
+					});
+				} catch {
+					// Se queda el enlace de fábrica.
+				}
+			})();
+		</script>
+	</body>
+</html>
