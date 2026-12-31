@@ -15,10 +15,12 @@ const redes = [red('github'), red('x')];
 			<Marca variante="logotipo" tam={20} class="max-sm:hidden" />
 		</a>
 		<div class="flex items-center">
-			<HeaderLink href="/" class="max-[379px]:hidden">Inicio</HeaderLink>
+			<HeaderLink href="/" class="max-sm:hidden">Inicio</HeaderLink>
 			<HeaderLink href="/omarchy">Omarchy</HeaderLink>
-			<HeaderLink href="/blog">Blog</HeaderLink>
-			<HeaderLink href="/cv">CV</HeaderLink>
+			<HeaderLink href="/windows" tambien={['/island']}>Windows</HeaderLink>
+			<HeaderLink href="/macos">macOS</HeaderLink>
+			<HeaderLink href="/blog" class="max-[479px]:hidden">Blog</HeaderLink>
+			<HeaderLink href="/cv" class="max-[339px]:hidden">CV</HeaderLink>
 			<span class="mx-1 hidden h-6 w-px bg-line md:block" aria-hidden="true"></span>
 			{
 				redes.map((r) => (
