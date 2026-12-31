@@ -1,0 +1,266 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { SITE_TITLE } from '../../consts';
+
+const REPO = 'https://github.com/thealejandro/island';
+const VERSIONES = `${REPO}/releases?q=windows-v&expanded=true`;
+const REFERENCIA = `${REPO}/blob/main/desktop/README.md#settings`;
+const INCIDENCIAS = `${REPO}/issues`;
+
+const title = `Manual de Island para Windows · ${SITE_TITLE}`;
+const description =
+	'Cómo instalar y usar Island en Windows: abrir la isla, la música y la letra, el temporizador de enfoque, los avisos, el aspecto, las actualizaciones y la desinstalación.';
+
+const indice = [
+	['instalar', 'Instalar'],
+	['basico', 'Lo básico'],
+	['musica', 'Música y letra'],
+	['enfoque', 'Enfoque'],
+	['avisos', 'Avisos'],
+	['notificaciones', 'Notificaciones'],
+	['agenda', 'Agenda'],
+	['aspecto', 'Aspecto'],
+	['actualizar', 'Actualizar y quitar'],
+	['avanzado', 'Ajustes avanzados'],
+	['problemas', 'Si algo no sale'],
+];
+
+const avisos = [
+	{ nombre: 'Volumen', texto: 'Al cambiar el volumen con las teclas, la barra de tareas o cualquier app, la isla muestra el nivel o «Silenciado». Sustituye al aviso de Windows: la isla recibe las teclas de volumen y lo mueve 2 % por pulsación.' },
+	{ nombre: 'Brillo', texto: 'En portátiles y tabletas, muestra el nivel al cambiar el brillo de la pantalla integrada. Windows sigue mostrando también su propio aviso. Los monitores externos no lo informan.' },
+	{ nombre: 'Batería', texto: 'Avisa al enchufar o quitar el cargador, al llegar a la carga completa y, en rojo, al 20 % y al 10 %. Un equipo sin batería nunca lo muestra.' },
+	{ nombre: 'Bluetooth', texto: 'Cuando un dispositivo emparejado se conecta o desconecta, muestra su nombre. Espera 5 segundos tras una conexión y 30 tras una desconexión, para no avisar de cortes momentáneos.' },
+	{ nombre: 'Micrófono y cámara', texto: 'Cuando una app empieza a usar el micrófono (naranja) o la cámara (verde), lo dice con el nombre de la app, y avisa otra vez cuando la última deja de usarlos.' },
+];
+
+const problemas = [
+	{ q: 'Windows no me deja abrir el exe', a: 'El exe no está firmado y SmartScreen puede avisar la primera vez: «Más información» y luego «Ejecutar de todas formas». Cada versión trae su SHA256SUMS.txt para comprobar la descarga.' },
+	{ q: 'No salen las notificaciones en la isla', a: 'La isla necesita el permiso de Windows «Acceso a las notificaciones», en Configuración → Privacidad. Tampoco salen mientras presentas, en un juego a pantalla completa exclusiva ni con No molestar activado.' },
+	{ q: 'Sigue saliendo el aviso de volumen de Windows', a: 'Pasa cuando la ventana en uso es de una app abierta como administrador: esas teclas no llegan a la isla.' },
+	{ q: 'La letra va adelantada o atrasada', a: 'Con audífonos Bluetooth el sonido llega un poco después. Ajusta lyricsDelay en los ajustes: súbelo si las líneas llegan antes de tiempo, bájalo si llegan tarde.' },
+	{ q: 'La isla tapa las pestañas de una ventana', a: 'Deja activado «Apartarse de las ventanas» y elige en «Al apartarse» cómo se encoge. En el estilo «Atenuada» la isla sigue ocupando su sitio y no deja hacer clic debajo.' },
+	{ q: 'Cerré la isla a la fuerza y no vuelven los banners de Windows', a: 'Abre y cierra la isla con «Salir», o ejecuta island.exe --restore-banners.' },
+];
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<BaseHead title={title} description={description} />
+	</head>
+	<body>
+		<Header />
+		<main class="wrap pb-8">
+			<section class="pt-[clamp(2.5rem,6vw,4.5rem)]">
+				<p class="eyebrow" data-enter style="--i:0"><a href="/island">Island para Windows</a> · Manual</p>
+				<h1 class="display mb-4" data-enter style="--i:1">Manual de uso</h1>
+				<p class="lead mb-6" data-enter style="--i:2">
+					Todo lo que hace la isla en Windows y cómo ajustarlo. Los nombres de menú son los que ves con la isla en español.
+				</p>
+				<nav aria-label="En esta página" data-enter style="--i:3">
+					<ul class="m-0 flex list-none flex-wrap gap-2 p-0" role="list">
+						{indice.map(([id, nombre]) => <li><a class="chip" href={`#${id}`}>{nombre}</a></li>)}
+					</ul>
+				</nav>
+			</section>
+
+			<div class="manual">
+				<section id="instalar" class="section" aria-labelledby="t-instalar">
+					<h2 id="t-instalar" class="title">Instalar</h2>
+					<ol>
+						<li>Descarga <code class="inline-code">Island-X.Y.Z-x64.exe</code> desde <a href="/island">la página de Island</a>. Funciona en Windows 10 y 11 de 64 bits.</li>
+						<li>Ábrelo. En el centro de la pantalla sale un menú con <strong>Instalar Island</strong> y <strong>Usar sin instalar</strong>.</li>
+						<li>Con «Instalar Island», la isla se copia a tu carpeta de usuario, aparece en el menú Inicio y en Configuración → Aplicaciones, y arranca sola. No pide permisos de administrador.</li>
+					</ol>
+					<p>«Usar sin instalar» la deja donde está y no vuelve a preguntar para esa versión.</p>
+				</section>
+
+				<section id="basico" class="section" aria-labelledby="t-basico">
+					<h2 id="t-basico" class="title">Lo básico</h2>
+					<ul>
+						<li><strong>Abrir y cerrar:</strong> pasa el puntero sobre la isla y se abre; al sacarlo, se cierra. Hacer clic en ella nunca le quita el foco a la app que estás usando.</li>
+						<li><strong>Pestañas:</strong> abierta, tiene arriba las pestañas <strong>Inicio</strong> (el reproductor) y <strong>Enfoque</strong> (el temporizador), con la hora a la derecha.</li>
+						<li><strong>Menú:</strong> la isla vive en la bandeja del sistema, junto al reloj. Su icono abre el menú con todas las opciones de este manual. El clic derecho sobre la isla no abre nada.</li>
+						<li><strong>Iniciar con Windows:</strong> actívalo en el menú para que arranque al encender el equipo.</li>
+						<li><strong>Idioma:</strong> la fila «Idioma» del menú alterna entre Automático (el de Windows), inglés, español y portugués.</li>
+						<li><strong>Salir:</strong> «Salir», en el menú. Abrir Island otra vez mientras está en marcha abre su menú.</li>
+					</ul>
+				</section>
+
+				<section id="musica" class="section" aria-labelledby="t-musica">
+					<h2 id="t-musica" class="title">Música y letra</h2>
+					<p>
+						Funciona con cualquier app que aparezca en los controles multimedia de Windows. Cerrada, la isla muestra la
+						carátula, la canción y unas barras que se mueven con la música; cada canción nueva se asoma unos segundos.
+						Abierta, tiene el progreso y los botones de anterior, pausa y siguiente, con el color de la carátula.
+					</p>
+					<p>Las teclas multimedia del teclado (reproducir, siguiente, anterior) van a la app que está sonando.</p>
+					<h3 class="titulo">Letra sincronizada</h3>
+					<ul>
+						<li>Viene apagada. Se activa con <strong>Letras sincronizadas</strong> en el menú.</li>
+						<li>La letra se pide a lrclib.net, así que al activarla se envía allí el nombre de la canción.</li>
+						<li>Cerrada, la isla muestra la línea que se está cantando. Abierta, una columna de letra junto al reproductor.</li>
+						<li><strong>Letra en la isla abierta</strong>, en el menú, quita o pone esa columna.</li>
+					</ul>
+				</section>
+
+				<section id="enfoque" class="section" aria-labelledby="t-enfoque">
+					<h2 id="t-enfoque" class="title">Enfoque</h2>
+					<p>La pestaña Enfoque es un temporizador Pomodoro.</p>
+					<ul>
+						<li>De fábrica: 25 minutos de enfoque, 5 de descanso y un descanso largo de 15 cada 4 rondas.</li>
+						<li>Antes de empezar, gira la rueda del ratón sobre el tiempo para cambiarlo de 5 en 5 minutos.</li>
+						<li>El descanso empieza solo al terminar el enfoque. La siguiente ronda espera a que hagas clic.</li>
+						<li>La isla avisa cuando termina cada tramo. Sin música, cerrada muestra el tiempo que queda.</li>
+						<li>Con música sonando, el tiempo va en una burbuja al lado de la isla. Un clic en la burbuja abre la isla en Enfoque.</li>
+					</ul>
+				</section>
+
+				<section id="avisos" class="section" aria-labelledby="t-avisos">
+					<h2 id="t-avisos" class="title">Avisos</h2>
+					<p>La isla cerrada crece un momento para mostrar lo que acaba de pasar. Cada aviso se puede apagar por separado en los <a href="#avanzado">ajustes avanzados</a>.</p>
+					<dl>
+						{avisos.map((a) => (
+							<>
+								<dt>{a.nombre}</dt>
+								<dd>{a.texto}</dd>
+							</>
+						))}
+					</dl>
+				</section>
+
+				<section id="notificaciones" class="section" aria-labelledby="t-notificaciones">
+					<h2 id="t-notificaciones" class="title">Notificaciones</h2>
+					<ul>
+						<li>Cada notificación sale de la isla durante 5 segundos, con el logo de la app, su nombre, el título y el texto.</li>
+						<li>Un clic en el aviso abre la app que lo envió.</li>
+						<li>La isla necesita el permiso de Windows «Acceso a las notificaciones», en Configuración → Privacidad; sin él no puede mostrarlas.</li>
+						<li><strong>Notificaciones solo en la isla</strong>, en el menú, apaga los banners de Windows para que no salgan dos veces. Siguen llegando al centro de notificaciones, y los banners vuelven al salir de la isla.</li>
+						<li><strong>En pantalla completa</strong>, en el menú, decide si el aviso sale ahí mismo («Aquí»), en otra pantalla o no se muestra.</li>
+					</ul>
+				</section>
+
+				<section id="agenda" class="section" aria-labelledby="t-agenda">
+					<h2 id="t-agenda" class="title">Agenda</h2>
+					<p>La isla recuerda tus eventos de hoy y de mañana, 10 minutos antes de cada uno. Hay dos formas de darle eventos:</p>
+					<ul>
+						<li><strong>Tu calendario:</strong> pega en <code class="inline-code">agendaUrl</code> el enlace iCal privado de tu calendario (en Google Calendar, la «dirección secreta en formato iCal»). Se lee cada 15 minutos.</li>
+						<li><strong>Un archivo propio:</strong> <code class="inline-code">%LOCALAPPDATA%\island\events.json</code>, con una lista de eventos que tienen <code class="inline-code">title</code>, <code class="inline-code">date</code> y <code class="inline-code">time</code>.</li>
+					</ul>
+					<p>Los eventos de todo el día no generan recordatorio. <code class="inline-code">reminderLead</code> cambia los minutos de antelación.</p>
+				</section>
+
+				<section id="aspecto" class="section" aria-labelledby="t-aspecto">
+					<h2 id="t-aspecto" class="title">Aspecto</h2>
+					<p>En el menú, <strong>Aspecto de la isla</strong> reúne estas opciones:</p>
+					<ul>
+						<li><strong>Posición:</strong> Arriba, Flotante, Arriba izquierda o Arriba derecha.</li>
+						<li><strong>Estilo:</strong> Muesca (cuelga del borde) o Píldora (una cápsula con sombra, un poco separada del borde).</li>
+						<li><strong>Esquinas suaves</strong> y <strong>Tamaño</strong>, de 0.8 a 1.4.</li>
+						<li><strong>Aplicar a:</strong> con dos pantallas o más, elige si el cambio vale para todas o para una sola. «Igual que todas» le quita a una pantalla su aspecto propio.</li>
+						<li><strong>Avisos en:</strong> «Todas» las pantallas o solo «La activa».</li>
+					</ul>
+					<p>
+						<strong>Apartarse de las ventanas:</strong> cuando el borde de una ventana queda bajo la isla cerrada, esta se
+						encoge para que puedas usar sus pestañas y botones. «Al apartarse» elige cómo: Isla mini, Compacta, Atenuada o
+						Línea. Con apps a pantalla completa, la isla se esconde.
+					</p>
+				</section>
+
+				<section id="actualizar" class="section" aria-labelledby="t-actualizar">
+					<h2 id="t-actualizar" class="title">Actualizar y quitar</h2>
+					<ul>
+						<li><strong>Actualizar:</strong> «Buscar actualizaciones», en el menú. Si hay versión nueva, la isla la descarga, comprueba su suma SHA-256 y ofrece «Actualizar Island» o «Ahora no». Solo consulta a GitHub cuando tú lo pides.</li>
+						<li><strong>A mano:</strong> también puedes bajar el exe nuevo de <a href={VERSIONES} target="_blank" rel="noopener noreferrer">la lista de versiones ↗</a> y abrirlo: ofrecerá «Actualizar Island».</li>
+						<li><strong>Quitar:</strong> Configuración → Aplicaciones → Aplicaciones instaladas → Island → Desinstalar. Antes de borrarse devuelve los banners de Windows. Los ajustes y la caché de letras se quedan en tu carpeta de usuario.</li>
+					</ul>
+				</section>
+
+				<section id="avanzado" class="section" aria-labelledby="t-avanzado">
+					<h2 id="t-avanzado" class="title">Ajustes avanzados</h2>
+					<p>
+						<strong>Abrir ajustes</strong>, en el menú, abre <code class="inline-code">%APPDATA%\island\settings.json</code>
+						con todas las opciones en su valor de fábrica. Los cambios se aplican al guardar el archivo. Un valor que no
+						sirve vuelve al de fábrica, y un archivo con un error de formato se ignora hasta que lo corrijas.
+					</p>
+					<p>Algunas de las más usadas:</p>
+					<dl>
+						<dt><code class="inline-code">songText</code></dt>
+						<dd>Qué muestra la isla cerrada: <code class="inline-code">title-artist</code>, <code class="inline-code">artist-title</code>, <code class="inline-code">title</code> o <code class="inline-code">artist</code>.</dd>
+						<dt><code class="inline-code">accent</code> e <code class="inline-code">islandColor</code></dt>
+						<dd>El color de los niveles y el de la isla: <code class="inline-code">system</code>, <code class="inline-code">theme</code> o un color como <code class="inline-code">#ff8000</code>.</dd>
+						<dt><code class="inline-code">focusMinutes</code>, <code class="inline-code">breakMinutes</code>, <code class="inline-code">longBreakMinutes</code></dt>
+						<dd>La duración del enfoque y de los descansos.</dd>
+						<dt><code class="inline-code">volumeGlance</code>, <code class="inline-code">batteryGlance</code>, <code class="inline-code">bluetoothGlance</code>…</dt>
+						<dd>Ponlos en <code class="inline-code">false</code> para apagar ese aviso.</dd>
+						<dt><code class="inline-code">hideWindowsFlyout</code></dt>
+						<dd>En <code class="inline-code">false</code>, las teclas de volumen vuelven a Windows y sale también su aviso.</dd>
+						<dt><code class="inline-code">animations</code></dt>
+						<dd><code class="inline-code">system</code>, <code class="inline-code">on</code> u <code class="inline-code">off</code>.</dd>
+					</dl>
+					<p>La tabla completa, con todos los valores, está en <a href={REFERENCIA} target="_blank" rel="noopener noreferrer">la referencia del repositorio (en inglés) ↗</a>.</p>
+				</section>
+
+				<section id="problemas" class="section" aria-labelledby="t-problemas">
+					<h2 id="t-problemas" class="title">Si algo no sale</h2>
+					<dl>
+						{problemas.map((p) => (
+							<>
+								<dt>{p.q}</dt>
+								<dd>{p.a}</dd>
+							</>
+						))}
+					</dl>
+					<p>¿Otra cosa? Cuéntalo en <a href={INCIDENCIAS} target="_blank" rel="noopener noreferrer">las incidencias del repositorio ↗</a>.</p>
+				</section>
+			</div>
+		</main>
+		<Footer />
+
+		<style>
+			.manual {
+				max-width: 46rem;
+			}
+			.manual :global(section) {
+				scroll-margin-top: 1rem;
+			}
+			.manual p,
+			.manual ul,
+			.manual ol,
+			.manual dl {
+				margin: 1rem 0 0;
+				color: var(--color-body);
+			}
+			.manual ul,
+			.manual ol {
+				padding-left: 1.25rem;
+			}
+			.manual ul {
+				list-style: disc;
+			}
+			.manual ol {
+				list-style: decimal;
+			}
+			.manual li + li {
+				margin-top: 0.5rem;
+			}
+			.manual h3 {
+				margin: 1.5rem 0 0;
+				color: var(--color-ink);
+			}
+			.manual dt {
+				margin-top: 1rem;
+				font-weight: 600;
+				color: var(--color-ink);
+			}
+			.manual dd {
+				margin: 0.25rem 0 0;
+			}
+			.manual strong {
+				color: var(--color-ink);
+			}
+		</style>
+	</body>
+</html>
