@@ -11,7 +11,6 @@ const VERSIONES = `${REPO}/releases?q=windows-v&expanded=true`;
 // Versión conocida al publicar la página; el script de abajo la cambia por la más reciente.
 const VERSION = '0.1.19';
 const DESCARGA = `${REPO}/releases/download/windows-v${VERSION}/Island-${VERSION}-x64.exe`;
-const DOCS = `${REPO}/blob/main/desktop/README.md`;
 
 const title = `Island para Windows, una isla dinámica · ${SITE_TITLE}`;
 const description =
@@ -62,6 +61,7 @@ const pasos = [
 					<a class="btn btn-primary" href={DESCARGA} data-descarga>
 						<span data-descarga-texto>Descargar Island {VERSION}</span>
 					</a>
+					<a class="btn btn-ghost" href="/island/manual">Manual de uso</a>
 					<a class="btn btn-ghost" href={REPO} target="_blank" rel="noopener noreferrer">Ver en GitHub <span aria-hidden="true">↗</span></a>
 				</div>
 				<p class="mt-4 text-sm text-muted" data-enter style="--i:4">
@@ -134,7 +134,7 @@ const pasos = [
 					<a class="btn btn-primary" href={DESCARGA} data-descarga>
 						<span data-descarga-texto>Descargar Island {VERSION}</span>
 					</a>
-					<a class="btn btn-ghost" href={DOCS} target="_blank" rel="noopener noreferrer">Guía y ajustes (en inglés) <span aria-hidden="true">↗</span></a>
+					<a class="btn btn-ghost" href="/island/manual">Manual de uso</a>
 				</div>
 				<p class="mt-5 text-sm text-muted">
 					El exe aún no está firmado: SmartScreen puede avisar la primera vez («Más información» → «Ejecutar de todas
